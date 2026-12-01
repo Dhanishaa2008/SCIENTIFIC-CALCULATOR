@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>Neon Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">∑</span>
+        <div><h1>NEON<span>CALC</span></h1><p>ADVANCED SCIENTIFIC ENGINE</p></div>
+      </div>
+      <div class="top-actions">
+        <button id="angleMode" class="mode-button" title="Toggle degrees and radians">DEG</button>
+        <button id="historyToggle" class="icon-button" title="Show calculation history" aria-label="Show history">◷</button>
+      </div>
+    </header>
+
+    <section class="calculator-card" aria-label="Scientific calculator">
+      <div class="display-panel">
+        <div class="display-meta"><span id="modeLabel">DEGREES</span><span id="status">READY</span></div>
+        <div id="expression" class="expression" aria-live="polite"></div>
+        <div id="result" class="result" aria-live="polite">0</div>
+      </div>
+
+      <div class="keypad">
+        <button class="key utility" data-action="clear">AC</button>
+        <button class="key utility" data-action="delete">DEL</button>
+        <button class="key function" data-insert="(">(</button>
+        <button class="key function" data-insert=")">)</button>
+        <button class="key function" data-insert="÷">÷</button>
+
+        <button class="key function" data-insert="sin(">sin</button>
+        <button class="key function" data-insert="cos(">cos</button>
+        <button class="key function" data-insert="tan(">tan</button>
+        <button class="key function" data-insert="√(">√</button>
+        <button class="key operator" data-insert="×">×</button>
+
+        <button class="key function" data-insert="asin(">sin⁻¹</button>
+        <button class="key function" data-insert="acos(">cos⁻¹</button>
+        <button class="key function" data-insert="atan(">tan⁻¹</button>
+        <button class="key function" data-insert="^2">x²</button>
+        <button class="key operator" data-insert="−">−</button>
+
+        <button class="key function" data-insert="log(">log</button>
+        <button class="key function" data-insert="ln(">ln</button>
+        <button class="key function" data-insert="!">n!</button>
+        <button class="key function" data-insert="^">xʸ</button>
+        <button class="key operator" data-insert="+">+</button>
+
+        <button class="key function" data-insert="π">π</button>
+        <button class="key function" data-insert="e">e</button>
+        <button class="key function" data-insert="%">%</button>
+        <button class="key number" data-insert="7">7</button>
+        <button class="key number" data-insert="8">8</button>
+
+        <button class="key number" data-insert="9">9</button>
+        <button class="key number" data-insert="4">4</button>
+        <button class="key number" data-insert="5">5</button>
+        <button class="key number" data-insert="6">6</button>
+        <button class="key number" data-insert="1">1</button>
+
+        <button class="key number" data-insert="2">2</button>
+        <button class="key number" data-insert="3">3</button>
+        <button class="key number" data-insert="0">0</button>
+        <button class="key number" data-insert=".">.</button>
+        <button class="key equals" data-action="calculate">=</button>
+      </div>
+      <p class="keyboard-hint">KEYBOARD SUPPORTED · ENTER TO CALCULATE · ESC TO CLEAR</p>
+    </section>
+
+    <aside id="historyPanel" class="history-panel" aria-label="Calculation history" hidden>
+      <div class="history-heading"><div><h2>History</h2><p>Your recent calculations</p></div><button id="clearHistory" class="clear-history">CLEAR</button></div>
+      <div id="historyList" class="history-list"><p class="empty-history">No calculations yet.</p></div>
+    </aside>
+
+    <footer>BUILT WITH HTML · CSS · JAVASCRIPT <span>◆</span> YOUR MATH, YOUR WAY</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
